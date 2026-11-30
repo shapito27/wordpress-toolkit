@@ -6,8 +6,8 @@ expect:
 Tech stack for https://greenleaf-nursery.com/ (checked 2026-10-03T12:00:00.000Z).
 WordPress: yes, confidence high.
 Theme: Kadence 1.2.9 by KadenceWP.
-Plugins (8): WooCommerce, Kadence Blocks, Rank Math SEO, WP Rocket, WPForms Lite, Google Analytics For Wordpress, Complianz Gdpr, Instagram Feed.
-Plugin detection reads the front end only; plugins that emit no CSS or JS stay invisible to any external scanner.
+Plugins (8): WooCommerce 9.3.3, Kadence Blocks, Rank Math SEO, WP Rocket, WPForms Lite, Google Analytics For Wordpress, Complianz Gdpr, Instagram Feed.
+Plugin detection reads the front end only: asset paths, plus the HTML comments and generator tags SEO, cache and builder plugins print. Plugins that leave no trace in the page stay invisible to any external scanner.
 
 Structured result:
 {
@@ -36,6 +36,7 @@ Structured result:
       "category": "E-commerce",
       "known": true,
       "premium": false,
+      "evidence": "plugin folder",
       "version": "9.3.3"
     },
     {
@@ -43,49 +44,56 @@ Structured result:
       "name": "Kadence Blocks",
       "category": "Page Builder",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     },
     {
       "slug": "seo-by-rank-math",
       "name": "Rank Math SEO",
       "category": "SEO",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     },
     {
       "slug": "wp-rocket",
       "name": "WP Rocket",
       "category": "Performance",
       "known": true,
-      "premium": true
+      "premium": true,
+      "evidence": "plugin folder"
     },
     {
       "slug": "wpforms-lite",
       "name": "WPForms Lite",
       "category": "Forms",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     },
     {
       "slug": "google-analytics-for-wordpress",
       "name": "Google Analytics For Wordpress",
       "category": "Other",
       "known": false,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     },
     {
       "slug": "complianz-gdpr",
       "name": "Complianz Gdpr",
       "category": "Other",
       "known": false,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     },
     {
       "slug": "instagram-feed",
       "name": "Instagram Feed",
       "category": "Other",
       "known": false,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     }
   ],
   "hosting": null,

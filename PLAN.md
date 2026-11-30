@@ -154,12 +154,13 @@ Confirmed tools (from https://themesniffer.com/developers and the live
 | Tool | Returns |
 | - | - |
 | `check_if_wordpress` | isWordPress (true/false/null), confidence, 8 signals, theme |
-| `get_wordpress_tech_stack` | the above plus plugins[] {slug, name, category, known, premium, version}, hosting, cdn, server, performance, security |
+| `get_wordpress_tech_stack` | the above plus plugins[] {slug, name, category, known, premium, evidence, version}, hosting, cdn, server, performance, security |
 | `detect_website_fonts` | font families, providers, type scale |
 | `extract_color_palette` | palette, roles, theme.json colors, contrast |
 
 Theme fields: name, slug, nameSource (style.css / wordpress.org / slug =
-guess), parentTheme (child themes), inRepo, wpOrgUrl, themeUri, version,
+guess), parentTheme and parentThemeName (child themes; the theme itself is
+the active child), inRepo, wpOrgUrl, themeUri, version,
 latestVersion, outdated, author, activeInstalls (bucketed floor), downloads.
 A blocked site returns success with `isWordPress: null`, `blocked`,
 `blockedBy`, `note`; a failed call is a tool result with `isError: true`.

@@ -5,7 +5,7 @@ expect:
 
 Tech stack for https://harborlight-dental.com/ (checked 2026-10-03T12:00:00.000Z).
 WordPress: yes, confidence high.
-Theme: Harborlight Child 1.0.0 by Harborlight Dental.
+Theme: Harborlight Child 1.0.0 by Harborlight Dental, a child theme of GeneratePress.
 
 Structured result:
 {
@@ -23,7 +23,8 @@ Structured result:
     "versionSource": "style.css",
     "author": "Harborlight Dental",
     "parentTheme": "generatepress",
-    "themeUri": "https://harborlight-dental.com/"
+    "themeUri": "https://harborlight-dental.com/",
+    "parentThemeName": "GeneratePress"
   },
   "poweredBy": "PHP/8.2.20"
 }

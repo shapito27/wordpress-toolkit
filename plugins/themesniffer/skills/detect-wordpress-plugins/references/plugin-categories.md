@@ -37,8 +37,11 @@ check. It covers common plugins only; anything not listed goes under "Other".
 | Plugin | Slug |
 | - | - |
 | Yoast SEO | `wordpress-seo` |
+| Yoast SEO Premium | `wordpress-seo-premium` |
 | Rank Math | `seo-by-rank-math` |
+| Rank Math PRO | `seo-by-rank-math-pro` |
 | All in One SEO | `all-in-one-seo-pack` |
+| All in One SEO Pro | `all-in-one-seo-pack-pro` |
 | SEOPress | `wp-seopress` |
 | The SEO Framework | `autodescription` |
 
@@ -48,6 +51,7 @@ check. It covers common plugins only; anything not listed goes under "Other".
 | - | - |
 | Contact Form 7 | `contact-form-7` |
 | WPForms | `wpforms-lite`, `wpforms` |
+| WPForms add-ons | `wpforms-<addon>`, e.g. `wpforms-form-locker` |
 | Gravity Forms | `gravityforms` |
 | Ninja Forms | `ninja-forms` |
 | Fluent Forms | `fluentform` |
@@ -65,6 +69,8 @@ check. It covers common plugins only; anything not listed goes under "Other".
 | WP Fastest Cache | `wp-fastest-cache` |
 | Autoptimize | `autoptimize` |
 | Perfmatters | `perfmatters` |
+| WP-Optimize | `wp-optimize` |
+| Breeze | `breeze` |
 | NitroPack | `nitropack` |
 | Jetpack Boost | `jetpack-boost` |
 
@@ -74,6 +80,7 @@ check. It covers common plugins only; anything not listed goes under "Other".
 | - | - |
 | Site Kit by Google | `google-site-kit` |
 | MonsterInsights | `google-analytics-for-wordpress` |
+| MonsterInsights Pro | `google-analytics-premium` |
 | PixelYourSite | `pixelyoursite` |
 | MC4WP: Mailchimp for WordPress | `mailchimp-for-wp` |
 | OptinMonster | `optinmonster` |
@@ -121,6 +128,7 @@ check. It covers common plugins only; anything not listed goes under "Other".
 | - | - |
 | CookieYes | `cookie-law-info` |
 | Complianz | `complianz-gdpr` |
+| WPConsent | `wpconsent-cookies-banner-privacy-suite`, `wpconsent-premium` |
 | Cookiebot | `cookiebot` |
 | SureCookie | `surecookie` |
 

@@ -67,12 +67,17 @@ service handles requests.
 
 ## Limits
 
-- Only plugins that leave traces on the public front end of a site can be
-  detected. Backend-only plugins (backups, SMTP, admin tools) are invisible,
-  and sites that bundle all their CSS and JS into one file look emptier than
-  they are.
+- Only plugins that leave a trace on the public front end of a site can be
+  detected: their CSS and JS files, or the HTML comments and generator tags
+  that SEO, cache and builder plugins print. Backend-only plugins (backups,
+  SMTP, admin tools) are invisible, and sites that bundle all their CSS and JS
+  into one file look emptier than they are.
+- ThemeSniffer checks one page. The free ThemeSniffer Chrome extension can
+  deep-scan up to 15 more pages of a site for plugins.
 - Sites behind strict firewalls or bot protection may not be analyzable. The
-  plugin then says who blocked the check rather than guessing.
+  plugin then says who blocked the check rather than guessing. A server error
+  is reported as "couldn't check", not as the site being down, since some
+  servers refuse automated requests while working normally for visitors.
 - Results reflect the page at the time of the check.
 
 ## Support

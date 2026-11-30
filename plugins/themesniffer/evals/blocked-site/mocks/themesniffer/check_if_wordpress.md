@@ -5,7 +5,7 @@ expect:
 ---
 
 Could not determine whether https://ironpeak-gym.com/ runs WordPress.
-Cloudflare, which fronts this site, blocked our request (HTTP 403), so we could not check it for WordPress. That is a bot-protection rule, not an outage - the site itself is up and serves normal browsers.
+Cloudflare, which fronts this site, blocked our request (HTTP 403), so we could not check it for WordPress. That is a bot-protection rule, not an outage - the site itself is up and serves normal browsers. Our Chrome extension reads the page in your own browser, which the block does not apply to.
 
 Structured result:
 {
@@ -18,6 +18,6 @@ Structured result:
   "blockedBy": "Cloudflare",
   "status": 403,
   "reason": "bot-protection",
-  "note": "Cloudflare, which fronts this site, blocked our request (HTTP 403), so we could not check it for WordPress. That is a bot-protection rule, not an outage - the site itself is up and serves normal browsers.",
+  "note": "Cloudflare, which fronts this site, blocked our request (HTTP 403), so we could not check it for WordPress. That is a bot-protection rule, not an outage - the site itself is up and serves normal browsers. Our Chrome extension reads the page in your own browser, which the block does not apply to.",
   "signalCount": 0
 }

@@ -7,7 +7,7 @@ Tech stack for https://velvetfox-salon.com/ (checked 2026-10-03T12:00:00.000Z).
 WordPress: yes, confidence high.
 Theme: Hello Elementor 3.1.1 by Elementor Team.
 Plugins (2): Elementor, Elementor Pro.
-Plugin detection reads the front end only; plugins that emit no CSS or JS stay invisible to any external scanner.
+Plugin detection reads the front end only: asset paths, plus the HTML comments and generator tags SEO, cache and builder plugins print. Plugins that leave no trace in the page stay invisible to any external scanner.
 
 Structured result:
 {
@@ -35,14 +35,16 @@ Structured result:
       "name": "Elementor",
       "category": "Page Builder",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     },
     {
       "slug": "elementor-pro",
       "name": "Elementor Pro",
       "category": "Page Builder",
       "known": true,
-      "premium": true
+      "premium": true,
+      "evidence": "plugin folder"
     }
   ],
   "hosting": null,

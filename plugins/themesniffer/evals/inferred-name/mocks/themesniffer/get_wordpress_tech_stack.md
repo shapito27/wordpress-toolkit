@@ -7,7 +7,7 @@ Tech stack for https://quillandink-press.com/ (checked 2026-10-03T12:00:00.000Z)
 WordPress: yes, confidence medium.
 Theme: Inkwell Pro.
 Plugins (1): Yoast SEO.
-Plugin detection reads the front end only; plugins that emit no CSS or JS stay invisible to any external scanner.
+Plugin detection reads the front end only: asset paths, plus the HTML comments and generator tags SEO, cache and builder plugins print. Plugins that leave no trace in the page stay invisible to any external scanner.
 
 Structured result:
 {
@@ -28,7 +28,8 @@ Structured result:
       "name": "Yoast SEO",
       "category": "SEO",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     }
   ],
   "hosting": null,
