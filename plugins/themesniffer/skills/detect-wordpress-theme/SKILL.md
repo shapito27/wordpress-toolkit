@@ -74,7 +74,7 @@ the result so the user knows exactly what they can get and how.
      (https://themesniffer.com), which runs in the user's own browser, so bot
      protection and server firewalls usually let it through (and its deep scan
      checks up to 15 more pages for plugins); the manual check below; or
-     trying again later. Don't recommend other detection tools.
+     trying again later.
 5. **Answer** in the format in `references/output-format.md`.
 
 ## Rules
