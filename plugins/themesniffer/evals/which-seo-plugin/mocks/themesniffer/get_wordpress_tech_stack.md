@@ -6,8 +6,8 @@ expect:
 Tech stack for https://copperkettle-cafe.com/ (checked 2026-10-03T12:00:00.000Z).
 WordPress: yes, confidence high.
 Theme: Blocksy by CreativeThemes.
-Plugins (4): Elementor, Yoast SEO, LiteSpeed Cache, Contact Form 7.
-Plugin detection reads the front end only; plugins that emit no CSS or JS stay invisible to any external scanner.
+Plugins (4): Elementor, Yoast SEO 23.6, LiteSpeed Cache 6.5.1, Contact Form 7.
+Plugin detection reads the front end only: asset paths, plus the HTML comments and generator tags SEO, cache and builder plugins print. Plugins that leave no trace in the page stay invisible to any external scanner.
 
 Structured result:
 {
@@ -30,7 +30,8 @@ Structured result:
       "name": "Elementor",
       "category": "Page Builder",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     },
     {
       "slug": "wordpress-seo",
@@ -38,6 +39,7 @@ Structured result:
       "category": "SEO",
       "known": true,
       "premium": false,
+      "evidence": "Yoast SEO comment",
       "version": "23.6"
     },
     {
@@ -45,14 +47,17 @@ Structured result:
       "name": "LiteSpeed Cache",
       "category": "Performance",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "LiteSpeed Cache comment",
+      "version": "6.5.1"
     },
     {
       "slug": "contact-form-7",
       "name": "Contact Form 7",
       "category": "Forms",
       "known": true,
-      "premium": false
+      "premium": false,
+      "evidence": "plugin folder"
     }
   ],
   "hosting": null,

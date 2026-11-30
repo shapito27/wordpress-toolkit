@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "themesniffer",
-  "version": "0.5.5",
+  "version": "0.6.0",
   "description": "Find out which WordPress theme and plugins any website uses. Detects child and parent themes, page builders, SEO, caching, forms and e-commerce plugins through the ThemeSniffer MCP server.",
   "author": {
     "name": "Ruslan Saifullin",
@@ -86,7 +86,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release: detect a website's WordPress theme (including child and parent themes), list its plugins by category, and compare several sites, using the ThemeSniffer MCP server."
+        "release_notes": "Gives the real name of a child theme's parent, finds SEO and cache plugins from the comments and generator tags they print (with their versions), and reports a site's server error as \"could not check\" instead of calling it down."
       }
     }
   }

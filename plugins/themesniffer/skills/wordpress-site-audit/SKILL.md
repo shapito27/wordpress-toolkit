@@ -15,7 +15,8 @@ a side-by-side comparison.
    user before running, since each site is a separate check.
 2. **Detect each site** with the ThemeSniffer connector's
    `get_wordpress_tech_stack` tool, one site at a time (it is rate limited).
-   Keep going if one site fails or is blocked and report that in its row.
+   Keep going if one site fails or is blocked and report that in its row
+   ("couldn't check", never "not WordPress" or "down").
 3. **Interpret each result** the same way as the `detect-wordpress-theme` and
    `detect-wordpress-plugins` skills (child themes, custom themes, page
    builders, not WordPress).
@@ -26,7 +27,7 @@ a side-by-side comparison.
 ```
 ## <site>
 
-**Theme:** <Theme> (<parent, if child theme>) - <free / likely premium / likely custom>
+**Theme:** <Theme> (child of <parentThemeName or parent>, if a child theme) - <free / likely premium / likely custom>
 **Page builder:** <name or "none detected">
 **E-commerce:** <name or "none detected">
 **SEO:** <name or "none detected">
@@ -86,4 +87,6 @@ result reports.
 
 - Never invent themes, plugins, versions or links.
 - Always end with the caveat that backend-only plugins can't be detected.
+  When a site's plugin list looks thin, add that the ThemeSniffer Chrome
+  extension's deep scan checks up to 15 more pages of a site.
 - Only analyze the sites the user named.

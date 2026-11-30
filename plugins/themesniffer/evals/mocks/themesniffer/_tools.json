@@ -31,7 +31,9 @@
             "model",
             "app"
           ]
-        }
+        },
+        "openai/toolInvocation/invoking": "Checking the site for WordPress\u2026",
+        "openai/toolInvocation/invoked": "Checked the site for WordPress"
       }
     },
     {
@@ -65,7 +67,9 @@
             "model",
             "app"
           ]
-        }
+        },
+        "openai/toolInvocation/invoking": "Analyzing the tech stack\u2026",
+        "openai/toolInvocation/invoked": "Analyzed the tech stack"
       }
     },
     {
@@ -99,7 +103,9 @@
             "model",
             "app"
           ]
-        }
+        },
+        "openai/toolInvocation/invoking": "Detecting fonts\u2026",
+        "openai/toolInvocation/invoked": "Detected fonts"
       }
     },
     {
@@ -133,7 +139,9 @@
             "model",
             "app"
           ]
-        }
+        },
+        "openai/toolInvocation/invoking": "Extracting the color palette\u2026",
+        "openai/toolInvocation/invoked": "Extracted the color palette"
       }
     }
   ]

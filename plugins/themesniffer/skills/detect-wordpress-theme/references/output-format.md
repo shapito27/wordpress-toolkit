@@ -23,9 +23,10 @@ the same look. Skip if there is nothing useful to add.>
 
 For a child theme, write the first line as:
 "**<site>** uses **<Child Name>**, a child theme of **<Parent Name>**."
-The result gives the parent as a slug (`parentTheme`, e.g. `generatepress`);
-write it as the theme's usual name (GeneratePress). The author shown is the
-child theme's author, not the parent's.
+Use `parentThemeName` for the parent when the result has it. Otherwise the
+result gives only the slug (`parentTheme`, e.g. `generatepress`); write it as
+the theme's usual name (GeneratePress). The author shown is the child theme's
+author, not the parent's.
 
 ## Custom theme
 
@@ -46,9 +47,13 @@ identify.
 
 ```
 I couldn't analyze **<site>**: <reason in plain words from `note`, e.g.
-Cloudflare blocked the check, or the site didn't respond>. This doesn't mean
-it isn't WordPress.
+Cloudflare blocked the check>. This doesn't mean it isn't WordPress.
 ```
+
+For a server error (`reason` is `origin-down` or `server-error`), the reason
+is: "the site's server didn't answer our check. It may be down, or it may be
+refusing automated requests while working normally for visitors - opening it
+in your browser will tell you which." Never say it's down for everyone.
 
 Then offer the free ThemeSniffer Chrome extension (https://themesniffer.com),
 which runs in the user's own browser where bot protection usually lets it
