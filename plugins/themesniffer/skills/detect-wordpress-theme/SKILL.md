@@ -44,9 +44,10 @@ the result so the user knows exactly what they can get and how.
    - `theme.activeInstalls`: a bucketed floor, so write `500000` as
      "500,000+". `downloads` is lifetime downloads, not usage; don't present
      it as the number of sites.
-   - `reason`: why the page couldn't be read. `bot-protection`, `challenge`
-     and `rate-limited` are blocks. `origin-down` (HTTP 52x) and
-     `server-error` (other 5xx) are **not** proof the site is down: some
+   - `reason`: why the page couldn't be read. `bot-protection`, `challenge`,
+     `rate-limited`, `unauthorized` and `refused` mean the site turned the
+     check away; `not-found` means the URL is wrong. `origin-down` (HTTP 52x)
+     and `server-error` (other 5xx) are **not** proof the site is down: some
      servers refuse requests from ThemeSniffer's servers while serving normal
      visitors.
    - A tool result with `isError` is a failed check. Say what the message says.

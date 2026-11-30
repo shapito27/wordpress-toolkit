@@ -86,7 +86,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release: detect a website's WordPress theme (including child and parent themes), list its plugins by category, and compare several sites, using the ThemeSniffer MCP server."
+        "release_notes": "Gives the real name of a child theme's parent, finds SEO and cache plugins from the comments and generator tags they print (with their versions), and reports a site's server error as \"could not check\" instead of calling it down."
       }
     }
   }
