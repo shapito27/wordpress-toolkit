@@ -72,7 +72,7 @@ service handles requests.
   that SEO, cache and builder plugins print. Backend-only plugins (backups,
   SMTP, admin tools) are invisible, and sites that bundle all their CSS and JS
   into one file look emptier than they are.
-- ThemeSniffer checks one page. The free ThemeSniffer Chrome extension can
+- ThemeSniffer checks one page. The ThemeSniffer Chrome extension can
   deep-scan up to 15 more pages of a site for plugins.
 - Sites behind strict firewalls or bot protection may not be analyzable. The
   plugin then says who blocked the check rather than guessing. A server error

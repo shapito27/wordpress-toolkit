@@ -15,6 +15,7 @@ Usage: python3 scripts/package_openai.py [plugins/themesniffer]
 Writes dist/<name>-openai-<version>.zip. Exits non-zero on any problem.
 """
 import json
+import re
 import struct
 import sys
 import zipfile
@@ -22,6 +23,10 @@ from pathlib import Path
 
 EXCLUDE_TOP = {".claude-plugin", ".mcp.json", "commands", "evals"}
 EXCLUDE_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
+MEDIA_SUFFIXES = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".bmp", ".avif",
+    ".woff", ".woff2", ".ttf", ".otf", ".eot",
+}
 
 # Limits from https://developers.openai.com/plugins/deploy/submission
 TEXT_LIMITS = {
@@ -153,6 +158,23 @@ def check(root):
     claude = json.loads((root / ".claude-plugin" / "plugin.json").read_text())
     if claude.get("version") != manifest.get("version"):
         problems.append(f"version differs: plugin.json {manifest.get('version')}, .claude-plugin {claude.get('version')}")
+
+    # OpenAI: an agents/openai.yaml needs interface.display_name and
+    # interface.short_description (submission error skill_agent_interface_missing).
+    for meta in sorted((root / "skills").glob("*/agents/openai.yaml")):
+        text = meta.read_text()
+        rel = meta.relative_to(root)
+        if not re.search(r"^interface:\s*$", text, re.M):
+            problems.append(f"{rel}: 'interface' is required when the file exists")
+        for key in ("display_name", "short_description"):
+            if not re.search(rf"^  {key}:\s*\S", text, re.M):
+                problems.append(f"{rel}: interface.{key} is required")
+
+    # Claude: the plugin directory refuses text changes in a plugin that
+    # carries images or fonts, so they belong in openai/<name>/ instead.
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.suffix.lower() in MEDIA_SUFFIXES:
+            problems.append(f"{path.relative_to(root)}: keep images and fonts in {overlay_dir(root).relative_to(root.parent.parent)}/, not in the Claude plugin folder")
 
     for skill in sorted((root / "skills").glob("*/SKILL.md")):
         head = skill.read_text().split("---")[1] if skill.read_text().startswith("---") else ""

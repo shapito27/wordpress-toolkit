@@ -70,7 +70,7 @@ the result so the user knows exactly what they can get and how.
      what happened in one line, using `note` and `blockedBy`. For a server
      error, don't say the site is down: say it may be down or may be refusing
      automated requests, and that opening it in a browser shows which. Then
-     offer next steps: the free ThemeSniffer Chrome extension
+     offer next steps: the ThemeSniffer Chrome extension
      (https://themesniffer.com), which runs in the user's own browser, so bot
      protection and server firewalls usually let it through (and its deep scan
      checks up to 15 more pages for plugins); the manual check below; or

@@ -87,6 +87,4 @@ result reports.
 
 - Never invent themes, plugins, versions or links.
 - Always end with the caveat that backend-only plugins can't be detected.
-  When a site's plugin list looks thin, add that the ThemeSniffer Chrome
-  extension's deep scan checks up to 15 more pages of a site.
 - Only analyze the sites the user named.
