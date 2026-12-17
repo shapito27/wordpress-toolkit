@@ -6,10 +6,16 @@ plugin.json and mcp.json; Claude reads .claude-plugin/ and .mcp.json. The ZIP
 for OpenAI leaves out the Claude-only parts (manifest, MCP file, commands) and
 the evals, which neither directory needs.
 
+The OpenAI-only images live outside the plugin folder, in openai/<name>/
+(for example openai/themesniffer/assets/icon.png), and the ZIP adds them at
+the same relative path. The Claude directory refuses text changes in a plugin
+that contains images, so the Claude plugin folder carries none.
+
 Usage: python3 scripts/package_openai.py [plugins/themesniffer]
 Writes dist/<name>-openai-<version>.zip. Exits non-zero on any problem.
 """
 import json
+import re
 import struct
 import sys
 import zipfile
@@ -17,6 +23,10 @@ from pathlib import Path
 
 EXCLUDE_TOP = {".claude-plugin", ".mcp.json", "commands", "evals"}
 EXCLUDE_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
+MEDIA_SUFFIXES = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".bmp", ".avif",
+    ".woff", ".woff2", ".ttf", ".otf", ".eot",
+}
 
 # Limits from https://developers.openai.com/plugins/deploy/submission
 TEXT_LIMITS = {
@@ -50,6 +60,19 @@ def relative_luminance(hex_color):
 def contrast(a, b):
     la, lb = sorted((relative_luminance(a), relative_luminance(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
+
+
+def overlay_dir(root):
+    """OpenAI-only files kept outside the plugin folder: <repo>/openai/<name>/."""
+    return root.parent.parent / "openai" / root.name
+
+
+def resolve(root, rel):
+    """A ./path from the manifest, found in the plugin folder or in its overlay."""
+    for base in (root, overlay_dir(root)):
+        if (base / rel).is_file():
+            return base / rel
+    return None
 
 
 def check(root):
@@ -94,8 +117,8 @@ def check(root):
             continue
         if not rel.startswith("./"):
             problems.append(f"interface.{key} must start with ./")
-        path = root / rel
-        if not path.is_file():
+        path = resolve(root, rel)
+        if path is None:
             problems.append(f"interface.{key}: {rel} not found")
             continue
         if path.stat().st_size > 5 * 1024 * 1024:
@@ -136,6 +159,23 @@ def check(root):
     if claude.get("version") != manifest.get("version"):
         problems.append(f"version differs: plugin.json {manifest.get('version')}, .claude-plugin {claude.get('version')}")
 
+    # OpenAI: an agents/openai.yaml needs interface.display_name and
+    # interface.short_description (submission error skill_agent_interface_missing).
+    for meta in sorted((root / "skills").glob("*/agents/openai.yaml")):
+        text = meta.read_text()
+        rel = meta.relative_to(root)
+        if not re.search(r"^interface:\s*$", text, re.M):
+            problems.append(f"{rel}: 'interface' is required when the file exists")
+        for key in ("display_name", "short_description"):
+            if not re.search(rf"^  {key}:\s*\S", text, re.M):
+                problems.append(f"{rel}: interface.{key} is required")
+
+    # Claude: the plugin directory refuses text changes in a plugin that
+    # carries images or fonts, so they belong in openai/<name>/ instead.
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.suffix.lower() in MEDIA_SUFFIXES:
+            problems.append(f"{path.relative_to(root)}: keep images and fonts in {overlay_dir(root).relative_to(root.parent.parent)}/, not in the Claude plugin folder")
+
     for skill in sorted((root / "skills").glob("*/SKILL.md")):
         head = skill.read_text().split("---")[1] if skill.read_text().startswith("---") else ""
         if "name:" not in head or "description:" not in head:
@@ -152,11 +192,21 @@ def build(root, manifest):
         rel = path.relative_to(root)
         if not path.is_file() or rel.parts[0] in EXCLUDE_TOP or path.name in EXCLUDE_NAMES:
             continue
-        files.append(rel)
+        files.append((root / rel, rel))
+    overlay = overlay_dir(root)
+    taken = {rel for _, rel in files}
+    for path in sorted(overlay.rglob("*")) if overlay.is_dir() else []:
+        rel = path.relative_to(overlay)
+        if not path.is_file() or path.name in EXCLUDE_NAMES:
+            continue
+        if rel in taken:
+            sys.exit(f"{rel} exists in both {root.name}/ and {overlay}; keep one")
+        files.append((path, rel))
+    files.sort(key=lambda f: f[1])
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
-        for rel in files:
-            zf.write(root / rel, Path(root.name) / rel)
-    return out, files
+        for path, rel in files:
+            zf.write(path, Path(root.name) / rel)
+    return out, [rel for _, rel in files]
 
 
 def main():

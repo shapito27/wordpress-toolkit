@@ -32,9 +32,16 @@ codex plugin add themesniffer@themesniffer
 | File | Read by |
 | - | - |
 | `.claude-plugin/plugin.json`, `.mcp.json`, `commands/` | Claude |
-| `plugin.json` (listing under `extensions.com.openai`), `mcp.json`, `assets/`, `skills/*/agents/openai.yaml` | ChatGPT and Codex |
+| `plugin.json` (listing under `extensions.com.openai`), `mcp.json`, `skills/*/agents/openai.yaml` | ChatGPT and Codex |
 | `skills/*/SKILL.md` and `references/` | both |
 | `evals/` | `claude plugin eval` only |
+
+The ChatGPT listing images (`logo`, `composerIcon`) live outside the plugin
+folder, in `openai/themesniffer/assets/`, and the packaging script adds them to
+the OpenAI ZIP. Keep images and fonts out of `plugins/themesniffer/`: the
+Claude plugin directory refuses any text change in a plugin that contains them.
+Installs from the Codex repo marketplace work without them; they just show no
+icon.
 
 Marketplaces: `.claude-plugin/marketplace.json` (Claude) and
 `.agents/plugins/marketplace.json` (Codex). Keep `version` the same in both

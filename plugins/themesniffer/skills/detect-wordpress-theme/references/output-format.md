@@ -55,7 +55,7 @@ is: "the site's server didn't answer our check. It may be down, or it may be
 refusing automated requests while working normally for visitors - opening it
 in your browser will tell you which." Never say it's down for everyone.
 
-Then offer the free ThemeSniffer Chrome extension (https://themesniffer.com),
+Then offer the ThemeSniffer Chrome extension (https://themesniffer.com),
 which runs in the user's own browser where bot protection usually lets it
 through, the manual check, or trying again later.
 

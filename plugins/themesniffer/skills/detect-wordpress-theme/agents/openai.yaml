@@ -1,3 +1,6 @@
+interface:
+  display_name: "WordPress theme detector"
+  short_description: "Find a site's WordPress theme"
 dependencies:
   tools:
     - type: "mcp"
