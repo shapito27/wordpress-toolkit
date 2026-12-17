@@ -1,7 +1,6 @@
 {
   "name": "themesniffer",
-  "displayName": "ThemeSniffer - WordPress Theme and Plugin Detector",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Find out which WordPress theme and plugins any website uses. Detects child and parent themes, page builders, SEO, caching, forms and e-commerce plugins through the ThemeSniffer connector.",
   "author": {
     "name": "Ruslan Saifullin",
@@ -9,10 +8,7 @@
   },
   "homepage": "https://themesniffer.com",
   "repository": "https://github.com/shapito27/wordpress-toolkit",
-  "documentationUrl": "https://github.com/shapito27/wordpress-toolkit/blob/main/plugins/themesniffer/README.md",
-  "supportUrl": "https://themesniffer.com/contact",
   "privacyPolicyUrl": "https://themesniffer.com/privacy",
-  "termsOfServiceUrl": "https://themesniffer.com/terms",
   "license": "MIT",
   "keywords": ["wordpress", "theme-detector", "plugin-detector", "competitor-research", "seo"]
 }
